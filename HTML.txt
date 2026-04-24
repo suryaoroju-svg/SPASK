@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REBELWOOD | Official Movie Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav class="navbar glass">
+        <div class="logo">REBEL<span>WOOD</span></div>
+        <div class="nav-links" id="navLinks">
+            <button onclick="showAuth()" class="btn-neon">Login / Signup</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <span class="trending-tag">#1 Trending in Rebelwood</span>
+            <h1>VARANASI</h1>
+            <p>Action • Drama • IMAX 3D</p>
+            <div class="hero-actions">
+                <button class="btn-main" onclick="openBooking('Varanasi')">Book Now</button>
+                <button class="btn-outline">Watch Trailer</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">Trending Now</h2>
+        <div class="movie-grid" id="movieGrid">
+            </div>
+    </main>
+
+    <div id="bookingModal" class="modal hidden">
+        <div class="modal-content glass">
+            <header class="modal-header">
+                <h3 id="targetMovie">Select Seats</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </header>
+            
+            <div class="screen-container">
+                <div class="screen"></div>
+                <p>SCREEN THIS WAY</p>
+            </div>
+
+            <div class="seat-map" id="seatMap">
+                </div>
+
+            <div class="booking-footer">
+                <div class="legend">
+                    <span><i class="seat available"></i> Available</span>
+                    <span><i class="seat selected"></i> Selected</span>
+                    <span><i class="seat occupied"></i> Occupied</span>
+                </div>
+                <div class="price-summary">
+                    <p>Total: ₹<span id="totalPrice">0</span></p>
+                    <button class="btn-main" onclick="proceedToPayment()">Confirm Booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="ticketModal" class="modal hidden">
+        <div class="ticket-view glass">
+            <h2>Ticket Confirmed!</h2>
+            <div class="ticket-body" id="ticketBody">
+                </div>
+            <button class="btn-main" onclick="location.reload()">Download Ticket (PDF)</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
